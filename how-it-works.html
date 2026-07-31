@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | SOlrmate Sunscribe</title>
+    <meta name="description" content="The 6-Step Finance Process for SOlrmate Sunscribe solar subscriptions. $0 deposit solar in Johannesburg.">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background: #FFA500; color: #0a2540; }
+
+        /* ========== HEADER SAME AS INDEX ========== */
+        .header { 
+            background: #FFA500;
+            padding: 10px 20px;  
+            display: flex;  
+            align-items: center;  
+            position: sticky;  
+            top: 0;  
+            z-index: 1000;  
+            box-shadow: none;
+        }
+        .logo-circle { 
+            width: 90px; 
+            height: 90px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: #0a2540; 
+            position: relative; 
+            z-index: 10; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+        }  
+        .logo-circle .logo-text { 
+            font-size: 17px; 
+            font-weight: 900; 
+            color: #FFA500; /* Orange SOlr */
+            white-space: nowrap; 
+            z-index: 11; 
+        }  
+        .logo-circle .logo-text span { 
+            color: white; /* White mate */
+            font-weight: 700; 
+        }  
+
+        /* OUTWARD RINGS LIKE INDEX */
+        .logo-circle::before, .logo-circle::after { 
+            content: ""; 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            width: 100%; 
+            height: 100%; 
+            background: transparent; 
+            border: 2px solid #FFA500; 
+            border-radius: 50%; 
+            transform: translate(-50%, -50%); 
+            z-index: -1; 
+            opacity: 0; 
+        }  
+        .logo-circle::before { animation: moveOutward 2s infinite linear; }  
+        .logo-circle::after { animation: moveOutward 2s infinite linear; animation-delay: 1s; }  
+        @keyframes moveOutward { 
+            0% { width: 100%; height: 100%; opacity: 0.8; } 
+            100% { width: 180%; height: 180%; opacity: 0; } 
+        }
+
+        .status-tag { 
+            font-size: 10px; 
+            font-weight: bold; 
+            color: #0a2540; 
+            margin-left: 15px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            animation: blink 2s infinite; 
+            flex: 1; 
+        }  
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; }}
+
+        /* ========== FAQ SECTION ========== */
+        .faq-hero { text-align: center; padding: 60px 20px 30px 20px; }
+        .faq-hero h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; }
+        .faq-hero p { font-size: 1.1rem; font-weight: 600; }
+        .faq-section { background: #FFA500; padding: 40px 5% 80px 5%; }
+        .faq-container { max-width: 900px; margin: 0 auto; }
+        .faq-item { 
+            background: white; 
+            border-radius: 12px; 
+            margin-bottom: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            transition: transform 0.3s;
+        }
+        .faq-item:hover { transform: translateY(-2px); }
+        .faq-question { 
+            width: 100%; 
+            background: white; 
+            color: #0a2540; 
+            padding: 20px 25px; 
+            font-size: 1.1rem; 
+            font-weight: 800; 
+            border: none; 
+            text-align: left; 
+            cursor: pointer; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            transition: 0.3s; 
+        }
+        .faq-question:hover { background: #fff8e6; }
+        .faq-question span { 
+            font-size: 24px; 
+            font-weight: 900; 
+            color: #FFA500; 
+            transition: transform 0.3s; 
+        }
+        .faq-answer { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.4s ease; 
+            background: #fff8e6; 
+        }
+        .faq-answer p { 
+            padding: 0 25px 20px 25px; 
+            color: #0a2540; 
+            line-height: 1.6; 
+            font-weight: 500; 
+        }
+        .faq-item.active .faq-answer { max-height: 500px; padding-top: 10px; }
+        .faq-item.active .faq-question span { transform: rotate(45deg); }
+
+        /* ========== BUTTON GROUP ========== */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 5% 0 5%;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 900;
+            transition: 0.3s;
+            border: 2px solid #0a2540;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-dark {
+            background: #0a2540;
+            color: #FFA500;
+            border: none;
+        }
+        .btn-dark:hover { background: white; color: #0a2540; transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent;
+            color: #0a2540;
+        }
+        .btn-outline:hover { background: #0a2540; color: #FFA500; }
+        
+        /* ========== MOBILE ========== */
+        @media(max-width: 768px) {
+            .logo-circle { width: 80px; height: 80px; }
+            .logo-circle .logo-text { font-size: 15px; }
+            .status-tag { font-size: 9px; }
+            .faq-hero h1 { font-size: 2rem; }
+            .faq-question { font-size: 1rem; padding: 18px 20px; }
+            .button-group { flex-direction: column; align-items: center; }
+            .btn { width: 90%; max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER SAME AS INDEX/MENU -->
+    <header class="header">  
+        <div class="logo-circle">  
+            <div class="logo-text">SOlr<span>mate</span></div>  
+        </div>  
+        <div class="status-tag">● System Online</div> 
+    </header>
+
+    <!-- HERO -->
+    <div class="faq-hero">
+        <h1>The 6-Step Finance Process</h1>
+        <p>From site survey to switch-on</p>
+    </div>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">1) Site Survey: <span>+</span></button>
+                <div class="faq-answer"><p>We perform a technical assessment and gather the client's latest utility bill.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2) Quote Request: <span>+</span></button>
+                <div class="faq-answer"><p>Submit the enquiry via this portal. We generate the quote for the client.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3) Pre-Approval: <span>+</span></button>
+                <div class="faq-answer"><p>Client completes a digital pre-approval check (results in minutes).</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4) Final Approval: <span>+</span></button>
+                <div class="faq-answer"><p>Client uploads ID and Proof of Residence for final vetting.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5) Initiation: <span>+</span></button>
+                <div class="faq-answer"><p>Hardware is delivered to the site.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6) Installation: <span>+</span></button>
+                <div class="faq-answer"><p>Professional installation and COC. System goes live.</p></div>
+            </div>
+        </div>
+
+        <!-- 2 BUTTONS ONLY -->
+        <div class="button-group">
+            <a href="menu.html" class="btn btn-dark">← Back to Menu</a>
+            <a href="index.html" class="btn btn-outline">← Back to Main Site</a>
+        </div>
+    </section>
+
+<script>
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item => {
+  const question = item.querySelector('.faq-question');
+  question.addEventListener('click', () => {
+    item.classList.toggle('active');
+  });
+});
+</script>  
+</body>
+</html>

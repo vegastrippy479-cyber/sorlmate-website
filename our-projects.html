@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects | SOlrmate Sunscribe Johannesburg</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background: #FFA500; color: #0a2540; }
+
+        /* ========== HEADER SAME AS INDEX ========== */
+        .header { 
+            background: #FFA500;
+            padding: 10px 20px;  
+            display: flex;  
+            align-items: center;  
+            position: sticky;  
+            top: 0;  
+            z-index: 1000;  
+            box-shadow: none;
+        }
+        .logo-circle { 
+            width: 90px; 
+            height: 90px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: #0a2540; 
+            position: relative; 
+            z-index: 10; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+        }  
+        .logo-circle .logo-text { 
+            font-size: 17px; 
+            font-weight: 900; 
+            color: #FFA500; 
+            white-space: nowrap; 
+            z-index: 11; 
+        }  
+        .logo-circle .logo-text span { 
+            color: white; 
+            font-weight: 700; 
+        }  
+
+        /* OUTWARD RINGS LIKE INDEX */
+        .logo-circle::before, .logo-circle::after { 
+            content: ""; 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            width: 100%; 
+            height: 100%; 
+            background: transparent; 
+            border: 2px solid #FFA500; 
+            border-radius: 50%; 
+            transform: translate(-50%, -50%); 
+            z-index: -1; 
+            opacity: 0; 
+        }  
+        .logo-circle::before { animation: moveOutward 2s infinite linear; }  
+        .logo-circle::after { animation: moveOutward 2s infinite linear; animation-delay: 1s; }  
+        @keyframes moveOutward { 
+            0% { width: 100%; height: 100%; opacity: 0.8; } 
+            100% { width: 180%; height: 180%; opacity: 0; } 
+        }
+
+        .status-tag { 
+            font-size: 10px; 
+            font-weight: bold; 
+            color: #0a2540; 
+            margin-left: 15px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            animation: blink 2s infinite; 
+            flex: 1; 
+        }  
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        /* PROJECTS */
+        .projects-hero { text-align: center; padding: 60px 20px 30px 20px; }
+        .projects-hero h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; }
+        .projects-hero p { font-size: 1.1rem; font-weight: 600; }
+        
+        .projects-section { background: #FFA500; padding: 40px 5% 80px 5%; }
+        
+        .project-wrap { margin-bottom: 60px; }
+        .project-title {
+            background: #0a2540;
+            color: #FFA500;
+            padding: 18px 20px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .project-title span { /* SYSTEM SIZE BADGE */
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #FFA500;
+            margin-top: 5px;
+            background: rgba(255,165,0,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* 2x2 GRID */
+        .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 900px; margin: 0 auto; }
+        .project-item { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .project-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .project-label { padding: 12px; font-weight: 900; text-align: center; background: white; color: #0a2540; font-size: 0.9rem; }
+
+        /* 2 BUTTONS */
+        .button-group { display: flex; gap: 15px; margin: 40px auto 0 auto; flex-wrap: wrap; max-width: 900px; justify-content: center; }
+        .btn { display: inline-block; padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: 900; transition: 0.3s; font-size: 1rem; text-align: center; }
+        .btn-dark { background: #0a2540; color: #FFA500; }
+        .btn-dark:hover { background: white; color: #0a2540; }
+        .btn-outline { background: transparent; color: #0a2540; border: 2px solid #0a2540; }
+        .btn-outline:hover { background: #0a2540; color: #FFA500; }
+
+        @media(max-width: 768px) {
+            .logo-circle { width: 80px; height: 80px; }
+            .logo-circle .logo-text { font-size: 15px; }
+            .status-tag { font-size: 9px; }
+            .project-grid { grid-template-columns: 1fr; } 
+            .project-item img { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER SAME AS INDEX -->
+<header class="header">  
+    <div class="logo-circle"><div class="logo-text">SOlr<span>mate</span></div></div>
+    <div class="status-tag">● System Online</div> 
+</header>
+
+<div class="projects-hero">
+    <h1>Our Projects</h1>
+    <p>10 Completed Solar Installations | Before & After</p>
+</div>
+
+<section class="projects-section">
+  
+  <!-- PROJECT 1 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 1: Sun 5 | Sandton Family Home
+      <span>System Size: 5kW Solar + 5.1kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p1-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p1-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p1-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 4.88kWp</div></div>
+      <div class="project-item"><img src="p1-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 5kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 2: Sun 8 | Fourways Estate
+      <span>System Size: 8kW Solar + 10.2kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p2-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p2-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p2-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 6.11kWp</div></div>
+      <div class="project-item"><img src="p2-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 8kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 3: Sun 6 | Midrand Apartment
+      <span>System Size: 5kW Solar + 10.2kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p3-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p3-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p3-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 4.88kWp</div></div>
+      <div class="project-item"><img src="p3-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 5kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 4 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 4: Sun 10 | Bryanston Villa
+      <span>System Size: 12kW Solar + 15.3kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p4-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p4-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p4-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 8.54kWp</div></div>
+      <div class="project-item"><img src="p4-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 12kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 5 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 5: Sun 7 | Randburg Home
+      <span>System Size: 5kW Solar + 10.2kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p5-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p5-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p5-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 6.11kWp</div></div>
+      <div class="project-item"><img src="p5-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 5kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 6 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 6: Sun 9 | Roodepoort Estate
+      <span>System Size: 8kW Solar + 10.2kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p6-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p6-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p6-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 7.32kWp</div></div>
+      <div class="project-item"><img src="p6-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 8kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 7 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 7: Sun 11 | Kyalami House
+      <span>System Size: 12kW Solar + 10.2kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p7-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p7-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p7-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 9.76kWp</div></div>
+      <div class="project-item"><img src="p7-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 12kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 8 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 8: Sun 13 | Waterfall Estate
+      <span>System Size: 12kW Solar + 14kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p8-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p8-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p8-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 12.2kWp</div></div>
+      <div class="project-item"><img src="p8-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 12kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 9 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 9: Sun 4 | Northgate Home
+      <span>System Size: 5kW Solar + 5.1kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p9-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p9-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p9-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 3.66kWp</div></div>
+      <div class="project-item"><img src="p9-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 5kW</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT 10 -->
+  <div class="project-wrap">
+    <div class="project-title">
+      Project 10: Sun 16 | Estate Ultimate
+      <span>System Size: 16kW Solar + 20.4kWh Battery</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-item"><img src="p10-before.jpg"><div class="project-label">1. BEFORE</div></div>
+      <div class="project-item"><img src="p10-after.jpg"><div class="project-label">2. AFTER</div></div>
+      <div class="project-item"><img src="p10-panels.jpg"><div class="project-label">3. PANELS ON ROOF - 12.2kWp</div></div>
+      <div class="project-item"><img src="p10-inverter.jpg"><div class="project-label">4. INVERTER INSIDE - Deye 16kW</div></div>
+    </div>
+  </div>
+
+  <!-- 2 BUTTONS -->
+  <div class="button-group">
+    <a href="menu.html" class="btn btn-dark">← Back to Menu</a>
+    <a href="index.html" class="btn btn-outline">← Back to Main Site</a>
+  </div>
+</section>
+
+</body>
+</html>
